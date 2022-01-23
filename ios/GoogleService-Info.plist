@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>832842517692-uvfbtq6te09uc7t0kc0e9a6f5sfm4k03.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.832842517692-uvfbtq6te09uc7t0kc0e9a6f5sfm4k03</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCpZ3h30S-1KrBvFIKcgjgz5k955ftIWVw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>832842517692</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.edupick.eduPick</string>
+	<key>PROJECT_ID</key>
+	<string>edupick-3c1cf</string>
+	<key>STORAGE_BUCKET</key>
+	<string>edupick-3c1cf.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:832842517692:ios:137bb374c1d6ee41e214b9</string>
+</dict>
+</plist>
