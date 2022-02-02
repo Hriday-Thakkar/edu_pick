@@ -4,10 +4,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class AuthController extends GetxController {
-  final TextEditingController emailController =
-      TextEditingController(text: 'hriday.thakkar@gmail.com');
-  final TextEditingController passwordController =
-      TextEditingController(text: '12345678');
+  bool isSwitchOn = false;
+  final TextEditingController forgotPassEmail = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController roleController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  changeRole(value) {
+    isSwitchOn = value;
+    update();
+  }
 
   bool validateSignupForm() {
     if (!GetUtils.isEmail(emailController.text)) {
@@ -28,10 +36,9 @@ class AuthController extends GetxController {
     if (validateSignupForm()) {
       final UserModel user = UserModel.fromJson({
         'email': emailController.text,
-        'name': 'Narayan Vyas',
-        'phone': '',
-        'role': 'student',
-        'gender': ''
+        'name': nameController.text,
+        'phone': phoneNumberController.text,
+        'role': roleController.text,
       });
       await AuthService().createAuthUser(user, passwordController.text);
     }

@@ -21,7 +21,6 @@ class Database extends GetxService {
         if (snapshot.exists) {
           user = UserModel.fromJson(snapshot.data()!);
         }
-        print('User Not Found');
       });
     } catch (e) {
       print(e);

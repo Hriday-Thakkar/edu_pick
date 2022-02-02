@@ -11,7 +11,6 @@ class UserModel {
     this.email,
     this.password,
     this.phone,
-    this.gender,
     this.role,
     this.createdAt,
   });
@@ -21,7 +20,6 @@ class UserModel {
   String? email;
   String? password;
   String? phone;
-  String? gender;
   String? role;
   dynamic createdAt;
 
@@ -30,7 +28,6 @@ class UserModel {
         name: json["name"],
         email: json["email"],
         phone: json["phone"],
-        gender: json["gender"],
         role: json["role"],
         createdAt: json["createdAt"],
       );
@@ -40,7 +37,6 @@ class UserModel {
         "name": name,
         "email": email,
         "phone": phone,
-        "gender": gender,
         "role": role,
         "createdAt": createdAt,
       };
