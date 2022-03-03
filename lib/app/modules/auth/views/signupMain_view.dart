@@ -71,7 +71,7 @@ class SignUpMain extends StatelessWidget {
                       ),
                       Text("Email", style: TextStyle(color: Colors.grey[600])),
                       TextFormField(
-                        controller: controller.emailController,
+                        controller: controller.signUpemailController,
                         decoration: InputDecoration(
                           hintText: "Your Email",
                           border: OutlineInputBorder(),
@@ -87,7 +87,7 @@ class SignUpMain extends StatelessWidget {
                         ),
                       ),
                       TextFormField(
-                        controller: controller.passwordController,
+                        controller: controller.signUpPasswordController,
                         decoration: InputDecoration(
                           hintText: "Your Password",
                           border: OutlineInputBorder(),
@@ -108,20 +108,24 @@ class SignUpMain extends StatelessWidget {
                           color: Colors.grey[600],
                         ),
                       ),
-                      TextFormField(
-                        controller: controller.roleController,
-                        decoration: InputDecoration(
-                          hintText: "Ex : 'Student' or 'Teacher'",
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
+                      Obx(() => DropdownButtonFormField<String>(
+                          decoration: InputDecoration(
+                            border: OutlineInputBorder(),
+                          ),
+                          items: controller.roleList
+                              .map((String value) => DropdownMenuItem<String>(
+                                  value: value, child: Text(value)))
+                              .toList(),
+                          onChanged: (value) {
+                            controller.currentUserRole.value = value ?? '';
+                          },
+                          value: controller.currentUserRole.value)),
                       SizedBox(height: 25),
                       Center(
                         child: InkWell(
                           onTap: () async {
                             // print("login tapped");
                             await controller.createUser();
-                            
                           },
                           child: Container(
                             height: 50,

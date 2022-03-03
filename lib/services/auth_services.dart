@@ -62,6 +62,9 @@ class AuthService extends GetxService {
         print(authUser.user!.uid);
         user.id = authUser.user!.uid;
         await Database().createUser(user);
+        final userData = await Database().getUser(authUser.user!.uid);
+        Get.find<GlobalController>().currentUser.value = userData;
+        Get.offAndToNamed(Routes.HOME);
       }
     } catch (e) {
       print(e);

@@ -14,6 +14,15 @@ class Database extends GetxService {
     }
   }
 
+  Future<void> createService(UserModel service) async {
+    try {
+      service.createdAt = FieldValue.serverTimestamp();
+      await db.collection('SERVICES').doc(service.id).set(service.toJson());
+    } catch (e) {
+      print('Error creating service to DB');
+    }
+  }
+
   Future<UserModel> getUser(String userId) async {
     UserModel user = UserModel.fromJson({});
     try {

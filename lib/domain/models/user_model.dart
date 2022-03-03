@@ -12,6 +12,7 @@ class UserModel {
     this.password,
     this.phone,
     this.role,
+    this.balance,
     this.createdAt,
   });
 
@@ -21,6 +22,7 @@ class UserModel {
   String? password;
   String? phone;
   String? role;
+  dynamic balance;
   dynamic createdAt;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -28,7 +30,8 @@ class UserModel {
         name: json["name"],
         email: json["email"],
         phone: json["phone"],
-        role: json["role"],
+        role: json["role"] ?? 'student',
+        balance: json["balance"] ?? 0,
         createdAt: json["createdAt"],
       );
 
@@ -38,6 +41,7 @@ class UserModel {
         "email": email,
         "phone": phone,
         "role": role,
+        'balance': balance,
         "createdAt": createdAt,
       };
 }

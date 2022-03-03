@@ -108,29 +108,33 @@ class LoginPage extends StatelessWidget {
                       ),
                       SizedBox(height: 20),
                       Center(
-                        child: InkWell(
-                          onTap: () async {
-                            await controller.loginUser();
-                            
-                          },
-                          child: Container(
-                            height: 50,
-                            width: 280,
-                            decoration: BoxDecoration(
-                              color: Colors.blue,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Login",
-                                style: GoogleFonts.roboto().copyWith(
-                                  fontSize: 20,
-                                  color: Colors.white,
+                        child: Obx(() => InkWell(
+                              onTap: controller.isLoggingIn.value
+                                  ? null
+                                  : () async {
+                                      await controller.loginUser();
+                                    },
+                              child: Container(
+                                height: 50,
+                                width: 280,
+                                decoration: BoxDecoration(
+                                  color: Colors.blue,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Center(
+                                  child: controller.isLoggingIn.value
+                                      ? CircularProgressIndicator(
+                                          color: Colors.white)
+                                      : Text(
+                                          "Login",
+                                          style: GoogleFonts.roboto().copyWith(
+                                            fontSize: 20,
+                                            color: Colors.white,
+                                          ),
+                                        ),
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
+                            )),
                       ),
                       SizedBox(height: 45),
                       Center(

@@ -1,5 +1,5 @@
 import 'package:edu_pick/app/modules/auth/views/auth_view.dart';
-import 'package:edu_pick/app/modules/home/views/home_view.dart';
+import 'package:edu_pick/app/modules/home/views/home.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -17,6 +17,7 @@ void main() async {
   Get.put(GlobalController());
   var homeScreen;
   if (AuthService().isLoggedIn()) {
+    print('Here');
     homeScreen = HomeView();
   } else {
     AuthBinding().dependencies();

@@ -33,7 +33,7 @@ class AuthView extends GetView<AuthController> {
       //     TextButton(
       //       child: Text("Login"),
       //       onPressed: () async {
-              // await controller.loginUser();
+      // await controller.loginUser();
       //       },
       //     ),
       //     TextButton(
@@ -54,8 +54,9 @@ class AuthView extends GetView<AuthController> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(right: 10.0),
-                child: Image.asset('assets/images/EduPick_Logo.png'),
+                padding: const EdgeInsets.only(top: 50.0),
+                child:
+                    Image.asset('assets/images/EduPick_Logo.png', height: 160),
               ),
               SizedBox(
                 height: 5,

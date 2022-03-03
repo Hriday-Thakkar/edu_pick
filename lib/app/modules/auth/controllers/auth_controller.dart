@@ -8,9 +8,16 @@ class AuthController extends GetxController {
   final TextEditingController forgotPassEmail = TextEditingController();
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController signUpemailController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  final TextEditingController roleController = TextEditingController();
+  final TextEditingController signUpPasswordController =
+      TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+
+  RxBool isLoggingIn = false.obs;
+
+  final List<String> roleList = ['student', 'teacher'];
+  RxString currentUserRole = 'student'.obs;
 
   changeRole(value) {
     isSwitchOn = value;
@@ -18,6 +25,14 @@ class AuthController extends GetxController {
   }
 
   bool validateSignupForm() {
+    if (!GetUtils.isEmail(signUpemailController.text)) {
+      print('Email is not valid');
+      return false;
+    }
+    return true;
+  }
+
+  bool validateLoginForm() {
     if (!GetUtils.isEmail(emailController.text)) {
       print('Email is not valid');
       return false;
@@ -26,21 +41,24 @@ class AuthController extends GetxController {
   }
 
   Future<void> loginUser() async {
-    if (validateSignupForm()) {
+    if (validateLoginForm()) {
+      isLoggingIn.value = true;
       await AuthService()
           .loginUserFromAuth(emailController.text, passwordController.text);
+      isLoggingIn.value = false;
     }
   }
 
   Future<void> createUser() async {
     if (validateSignupForm()) {
       final UserModel user = UserModel.fromJson({
-        'email': emailController.text,
+        'email': signUpemailController.text,
         'name': nameController.text,
         'phone': phoneNumberController.text,
-        'role': roleController.text,
+        'role': currentUserRole.value,
+        'balance': 0,
       });
-      await AuthService().createAuthUser(user, passwordController.text);
+      await AuthService().createAuthUser(user, signUpPasswordController.text);
     }
   }
 }
